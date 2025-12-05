@@ -10,10 +10,10 @@ Tools:
     get_draft_for_validation: Retrieves draft response for safety validation
 """
 
-from exhale.tools.rag_tool import rag_tool
-from exhale.tools.sentiment_tool import run_sentiment_analysis
-from exhale.tools.safety_tool import flag_for_human_review
-from exhale.tools.validation_tool import get_draft_for_validation
+from exhale.tools.rag_tool import rag_tool as rag_tool
+from exhale.tools.sentiment_tool import run_sentiment_analysis as run_sentiment_analysis
+from exhale.tools.safety_tool import flag_for_human_review as flag_for_human_review
+from exhale.tools.validation_tool import get_draft_for_validation as get_draft_for_validation
 
 __all__ = [
     "rag_tool",

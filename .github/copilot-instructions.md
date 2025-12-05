@@ -4,7 +4,7 @@
 
 Exhale is a **multi-agent RAG chatbot** built with **Google ADK (Agent Development Kit)** for stress management and anxiety support. The architecture combines retrieval-augmented generation with sentiment analysis through a parallel→sequential agent workflow.
 
-**Key insight**: This is an educational project (Master's coursework) with fixed scope - focus on understanding existing patterns rather than major refactoring.
+**Key insight**: This is an educational project with fixed scope - focus on understanding existing patterns rather than major refactoring. The security and reliability aspects are simplified for demonstration purposes.
 
 ## Architecture: Multi-Agent Workflow
 
@@ -39,8 +39,6 @@ Final Response
 - Loads emotion prototypes from `sentiment_phrases.json` at startup
 - Three dimensions: `satisfaction`, `frustration`, `confusion` (each: low/medium/high)
 - Configurable fusion weights via `SENTIMENT_W_LLM` and `SENTIMENT_W_EMB` env vars
-
-**Critical**: Uses OpenRouter API for both embeddings and LLM (not Google models) - see `_eval_normalized_embeddings()` and `_call_llm_for_sentiment()`.
 
 ### 3. Configuration (`exhale/config/`)
 - All settings via `.env` file (copy from `.env.example`)
@@ -84,8 +82,8 @@ uv run load-corpus
 - Dev dependencies: Jupyter notebooks, pre-commit hooks
 
 ### Testing/Prototyping
-- Notebooks in `notebooks/` for experimentation
-- `sentiment_tracker/` has standalone usage notebook
+- Notebooks in `prototypes/notebooks/` for experimentation
+- `prototypes/sentiment_tracker/` has standalone usage notebook
 - No formal test suite - this is coursework, not production
 
 ## Common Patterns
@@ -107,7 +105,7 @@ DOC_FOLDER_PATH = project_root / get_env_variable("DOC_FOLDER_PATH", "docs")
 ```
 
 ### Error Handling in Retrieval
-Return informative strings, not exceptions:
+Return informative strings. Errors should instruct the LLM to handle gracefully, using another tool if needed.
 ```python
 if not self.chunks:
     return "Error: Knowledge base not initialized."
