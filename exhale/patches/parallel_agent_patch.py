@@ -134,11 +134,11 @@ async def _merge_agent_run_pre_3_11_with_aclosing(
 
 
 def patch_parallel_agent(logger=None) -> None:
-    if getattr(adk_parallel, "_vaxtalk_parallel_patch", False):
+    if getattr(adk_parallel, "_exhale_parallel_patch", False):
         return
 
     adk_parallel._merge_agent_run = _merge_agent_run_with_aclosing
     adk_parallel._merge_agent_run_pre_3_11 = _merge_agent_run_pre_3_11_with_aclosing
-    adk_parallel._vaxtalk_parallel_patch = True
+    adk_parallel._exhale_parallel_patch = True
     if logger:
         logger.info("Patched ParallelAgent merge loops to preserve tracing context")

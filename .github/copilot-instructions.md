@@ -1,14 +1,14 @@
-# VaxTalk Copilot Instructions
+# Exhale Copilot Instructions
 
 ## Project Overview
 
-VaxTalk is a **multi-agent RAG chatbot** built with **Google ADK (Agent Development Kit)** for vaccine information. The architecture combines retrieval-augmented generation with sentiment analysis through a parallel→sequential agent workflow.
+Exhale is a **multi-agent RAG chatbot** built with **Google ADK (Agent Development Kit)** for stress management and anxiety support. The architecture combines retrieval-augmented generation with sentiment analysis through a parallel→sequential agent workflow.
 
 **Key insight**: This is an educational project (Master's coursework) with fixed scope - focus on understanding existing patterns rather than major refactoring.
 
 ## Architecture: Multi-Agent Workflow
 
-The agent orchestration in `vaxtalk/agent.py` follows this pattern:
+The agent orchestration in `exhale/agent.py` follows this pattern:
 
 ```
 ParallelAgent (RAG + Sentiment)
@@ -22,11 +22,11 @@ Final Response
 - **Parallel execution**: RAG retrieval and sentiment analysis run simultaneously to minimize latency
 - **Sequential safety**: Draft composition must complete before safety validation
 - **Session state sharing**: Agents communicate via `tool_context.state` (see `save_sentiment` tool)
-- **ADK runner**: Uses SQLite session persistence at `cache/vaxtalk_sessions.db`
+- **ADK runner**: Uses SQLite session persistence at `cache/exhale_sessions.db`
 
 ## Core Components
 
-### 1. RAG Knowledge Base (`vaxtalk/rag/`)
+### 1. RAG Knowledge Base (`exhale/rag/`)
 - **No ADK dependencies** - pure Python service for reusability
 - Caches embeddings as pickle files in `cache/` directory
 - Combines PDF processing (`pdf_handler.py`) + web crawling (`web_handler.py`)
@@ -34,7 +34,7 @@ Final Response
 
 **Key pattern**: `build_knowledge_base()` checks cache first, rebuilds only if empty or explicitly cleared via `load-corpus` command.
 
-### 2. Sentiment Analysis (`vaxtalk/sentiment/`)
+### 2. Sentiment Analysis (`exhale/sentiment/`)
 - **Hybrid approach**: Fuses LLM predictions with embedding similarity
 - Loads emotion prototypes from `sentiment_phrases.json` at startup
 - Three dimensions: `satisfaction`, `frustration`, `confusion` (each: low/medium/high)
@@ -42,19 +42,19 @@ Final Response
 
 **Critical**: Uses OpenRouter API for both embeddings and LLM (not Google models) - see `_eval_normalized_embeddings()` and `_call_llm_for_sentiment()`.
 
-### 3. Configuration (`vaxtalk/config/`)
+### 3. Configuration (`exhale/config/`)
 - All settings via `.env` file (copy from `.env.example`)
 - Environment helpers: `get_env_variable()`, `get_env_int()`, `get_env_list()`
 - Logging configured centrally in `logging_config.py` - logs to `logs/` directory
 
-### 4. LLM Connections (`vaxtalk/connectors/`)
+### 4. LLM Connections (`exhale/connectors/`)
 - Factory pattern: `LlmConnectionFactory.get_llm_connection()`
 - Supports two types: `gemini-*` models (Google) or `openrouter/*` models (via LiteLLM)
 - **Important**: Model names must include proper prefixes to route correctly
 
 ## Data Models (Pydantic)
 
-All models in `vaxtalk/model/` use Pydantic v2:
+All models in `exhale/model/` use Pydantic v2:
 - `DocumentChunk`: Includes `doc_type` enum (web/pdf) - check backward compatibility for cached chunks
 - `SentimentOutput`: Uses `Intensity` enum with `use_enum_values=True` config
 - Models are **frozen** and **forbid extra fields** for strict validation
@@ -64,10 +64,10 @@ All models in `vaxtalk/model/` use Pydantic v2:
 ### Running the Application
 ```bash
 # Standard launch (uses ADK web server)
-uv run vaxtalk
+uv run exhale
 
 # Alternative: Direct ADK CLI
-adk web --port 42423 --session_service_uri "sqlite+aiosqlite:///cache/vaxtalk_sessions.db" --logo-text VaxTalkAssistant
+adk web --port 42423 --session_service_uri "sqlite+aiosqlite:///cache/exhale_sessions.db" --logo-text ExhaleAssistant
 ```
 
 ### Rebuilding Knowledge Base
@@ -123,15 +123,15 @@ if not self.chunks:
 
 ## File Organization Conventions
 
-- `vaxtalk/`: Main package (importable)
+- `exhale/`: Main package (importable)
 - `notebooks/`: Prototypes and experiments (not production code)
 - `cache/`, `logs/`, `docs/`: Runtime directories (gitignored)
 
 ## When Adding Features
 
 - **New agent**: Add to `agent.py` sequential/parallel chains, export in `__all__`
-- **New data model**: Create in `vaxtalk/model/`, use Pydantic v2 with strict validation
-- **New RAG source**: Extend handlers in `vaxtalk/rag/`, keep ADK-independent
+- **New data model**: Create in `exhale/model/`, use Pydantic v2 with strict validation
+- **New RAG source**: Extend handlers in `exhale/rag/`, keep ADK-independent
 - **Configuration**: Add to `.env.example` with documentation, use type-safe helpers
 
 ## Code Style & Conventions
@@ -151,7 +151,7 @@ if not self.chunks:
 
 ## Key Entry Points
 
-- Application launch: `vaxtalk/agent.py:main()`
-- Corpus rebuild: `vaxtalk/load_corpus_and_data.py:main()`
-- Sentiment analysis: `vaxtalk/sentiment/sentiment_service.py:SentimentService`
-- RAG retrieval: `vaxtalk/rag/rag_service.py:RagService.retrieve()`
+- Application launch: `exhale/agent.py:main()`
+- Corpus rebuild: `exhale/load_corpus_and_data.py:main()`
+- Sentiment analysis: `exhale/sentiment/sentiment_service.py:SentimentService`
+- RAG retrieval: `exhale/rag/rag_service.py:RagService.retrieve()`

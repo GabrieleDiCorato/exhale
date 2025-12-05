@@ -19,10 +19,10 @@ from typing import Any
 import numpy as np
 import requests
 
-from vaxtalk.config import get_env_float, get_env_variable
-from vaxtalk.config.logging_config import get_logger
-from vaxtalk.model.sentiment_output import Intensity, SentimentOutput
-from vaxtalk.prompts import SENTIMENT_LLM_SYSTEM_PROMPT
+from exhale.config import get_env_float, get_env_variable
+from exhale.config.logging_config import get_logger
+from exhale.model.sentiment_output import Intensity, SentimentOutput
+from exhale.prompts import SENTIMENT_LLM_SYSTEM_PROMPT
 
 logger = get_logger(__name__)
 

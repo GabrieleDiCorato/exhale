@@ -10,10 +10,10 @@ Usage:
 from pathlib import Path
 
 # Project Imports
-from vaxtalk.config import load_env_variables, get_env_variable, get_env_int
-from vaxtalk.config.logging_config import setup_logging, get_logger
-from vaxtalk.rag.rag_service import RagService
-from vaxtalk.sentiment.sentiment_service import SentimentService
+from exhale.config import load_env_variables, get_env_variable, get_env_int
+from exhale.config.logging_config import setup_logging, get_logger
+from exhale.rag.rag_service import RagService
+from exhale.sentiment.sentiment_service import SentimentService
 
 
 def main():

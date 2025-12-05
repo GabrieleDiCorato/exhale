@@ -1,41 +1,50 @@
-# VaxTalk - AI-Powered Vaccine Information Assistant
+# Exhale - AI Stress Management & Anxiety Coach
 
-> **⚠️ PROJECT STATUS: COMPLETED / ARCHIVED**
+> **⚠️ PROJECT STATUS: EDUCATIONAL / IN DEVELOPMENT**
 >
-> This project was developed as a team assignment for a Master's program exam. It is now **concluded** and **will not be maintained**. The code is provided as-is for educational purposes.
+> This project is an educational exploration of AI-powered mental health support tools. It is **not a replacement for professional mental health care** and should not be used in crisis situations.
 
-A Retrieval-Augmented Generation (RAG) chatbot that provides accurate vaccine information by combining document retrieval with AI-powered responses and sentiment analysis.
+A Retrieval-Augmented Generation (RAG) chatbot that provides stress management and anxiety support by combining evidence-based intervention retrieval with AI-powered guidance and emotional state monitoring.
 
 ## 📋 Context
 
-This project was developed as a **homework assignment for a Master's program in AI**, completed within one week of part-time work. The goal was to create a practical application demonstrating:
+This project is an **educational exploration of AI for mental health support**, demonstrating:
 
-- **RAG (Retrieval-Augmented Generation)** techniques for grounding AI responses in factual documents
+- **RAG (Retrieval-Augmented Generation)** for retrieving evidence-based coping strategies (CBT, mindfulness, breathing exercises)
 - **Multi-agent orchestration** using Google's Agent Development Kit (ADK)
-- **Sentiment analysis** to understand user emotional state and possibly trigger escalations (human intervention)
-- **Document processing** from multiple sources (PDFs and web pages)
-- **Vector embeddings** for semantic search
-- **Persistent session management** for conversational continuity. An introduction to context engineering.
+- **Emotional state monitoring** to detect anxiety levels and adjust response pacing
+- **Crisis detection** with safety checks for self-harm or suicidal ideation
+- **Intervention script retrieval** from curated mental health resources
+- **Vector embeddings** for semantic matching of user distress to grounding techniques
+- **Persistent session management** for tracking emotional patterns over time
 
 ## 🎯 Project Overview
 
-VaxTalk assists users with vaccine-related questions by:
+Exhale supports users experiencing stress and anxiety by:
 
-1. **Retrieving** relevant information from official vaccine documentation and websites
-2. **Analyzing** user sentiment to provide empathetic responses, and escalate to human interaction if necessary
-3. **Synthesizing** information through a multi-agent workflow
-4. **Maintaining** conversation history during the session
+1. **Retrieving** evidence-based coping strategies and grounding techniques from curated mental health resources
+2. **Monitoring** emotional state (calm/grounded, anxiety/panic, overwhelm/dissociation) using hybrid LLM + embedding analysis
+3. **Guiding** users through interventions step-by-step with adaptive pacing based on distress level
+4. **Detecting** crisis indicators (self-harm, suicidal ideation) and providing emergency resources
+5. **Maintaining** conversation context to track emotional patterns and intervention effectiveness
 
-## 📡 Human Escalation Notifications
+## 🚨 Crisis Detection & Escalation
 
-When a conversation shows **high frustration or confusion**, VaxTalk can notify a human via Telegram and append a user-facing notice so people know someone is joining.
+When a conversation shows **high anxiety (panic)** or **severe overwhelm**, Exhale can trigger alerts and provide emergency resources.
 
-1. Enable the flow by setting `ESCALATION_ENABLED=true` in `.env`.
-2. Provide `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (direct chat or group ID).
-3. Tune thresholds with `ESCALATION_DIMENSIONS` and `ESCALATION_TRIGGER_LEVEL` (default: high frustration/confusion).
-4. Customize the Telegram payload and UI notice via `ESCALATION_MESSAGE_TEMPLATE` and `ESCALATION_NOTICE_TEXT`.
+**Emotional State Monitoring:**
+- **Frustration = Anxiety/Stress/Panic** (low/medium/high intensity)
+- **Confusion = Overwhelm/Dissociation** (low/medium/high intensity)
+- **Satisfaction = Calm/Grounded** (low/medium/high intensity)
 
-If the Telegram call fails, the app logs a warning but continues responding; no retries are attempted for the same session.
+**Crisis Alert Configuration:**
+1. Enable alerts by setting `ESCALATION_ENABLED=true` in `.env`.
+2. Provide `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for crisis notifications.
+3. Tune thresholds with `ESCALATION_DIMENSIONS` (frustration, confusion) and `ESCALATION_TRIGGER_LEVEL` (default: high).
+4. Customize notifications via `ESCALATION_MESSAGE_TEMPLATE` and `ESCALATION_NOTICE_TEXT`.
+
+**Safety Layer:**
+The safety check agent performs crisis intervention screening. If the user mentions self-harm, suicide, or severe dissociation, the response is blocked and replaced with emergency contact information (988 in US, 112 in Europe).
 
 ## 🚀 Setup Guide
 
@@ -49,8 +58,8 @@ If the Telegram call fails, the app logs a warning but continues responding; no 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/GabrieleDiCorato/vaxtalk.git
-   cd vaxtalk
+   git clone https://github.com/GabrieleDiCorato/exhale.git
+   cd exhale
    ```
 
 2. **Install dependencies**
@@ -69,13 +78,13 @@ If the Telegram call fails, the app logs a warning but continues responding; no 
 
    Edit the `.env` file with your configuration. See `.env.example` for detailed documentation and examples of all available options.
 
-4. **Prepare document sources**
+4. **Prepare intervention resources**
 
-   Place your PDF documents in the folder specified by `DOC_FOLDER_PATH` (e.g., `docs/`) and configure `DOC_WEB_URL_ROOT` if you want to crawl a website.
+   Place your mental health resource PDFs (CBT worksheets, mindfulness guides, breathing exercises) in the folder specified by `DOC_FOLDER_PATH` (e.g., `docs/`) and configure `DOC_WEB_URL_ROOT` to crawl mental health websites like mindful.org.
 
-## 🔄 Loading the Corpus
+## 🔄 Loading the Intervention Scripts
 
-**Before first run** or when you want to refresh the knowledge base with updated documents:
+**Before first run** or when you want to refresh the knowledge base with updated intervention resources:
 
 ```bash
 uv run load-corpus
@@ -83,8 +92,8 @@ uv run load-corpus
 
 This command will:
 - Clear the existing cache
-- Reload all PDF documents from your document folder
-- Crawl the configured website (if `DOC_WEB_URL_ROOT` is set)
+- Reload all intervention PDFs from your document folder (CBT techniques, breathing exercises, grounding scripts)
+- Crawl the configured mental health resource website (if `DOC_WEB_URL_ROOT` is set)
 - Build new embeddings and save them to cache
 
 The process may take several minutes depending on:
@@ -93,8 +102,8 @@ The process may take several minutes depending on:
 - Your internet connection speed
 
 **When to reload the corpus:**
-- After adding or updating PDF documents
-- When the source website has been updated
+- After adding new intervention scripts or mental health resources
+- When curated websites have been updated
 - If you change RAG configuration parameters (chunk size, overlap, etc.)
 - To troubleshoot cache-related issues
 
@@ -102,14 +111,14 @@ The process may take several minutes depending on:
 
 ### Using UV (Recommended)
 
-The easiest way to launch VaxTalk is using the built-in uv script:
+The easiest way to launch Exhale is using the built-in uv script:
 
 ```bash
-uv run vaxtalk
+uv run exhale
 ```
 
 This will:
-- Initialize the knowledge base
+- Initialize the intervention knowledge base
 - Start the web server on port 42423
 - Open the interface at `http://localhost:42423`
 
@@ -118,17 +127,17 @@ This will:
 Alternatively, you can use the ADK command directly:
 
 ```bash
-adk web --port 42423 --session_service_uri sqlite+aiosqlite:///cache/vaxtalk_sessions.db --logo-text VaxTalkAssistant
+adk web --port 42423 --session_service_uri sqlite+aiosqlite:///cache/exhale_sessions.db --logo-text Exhale
 ```
 
 Navigate to the URL provided by the adk message.
 
-## 🧩 Importing VaxTalk Programmatically
+## 🧩 Importing Exhale Programmatically
 
-Importing the top-level `vaxtalk` package intentionally has almost no side
+Importing the top-level `exhale` package intentionally has almost no side
 effects.  When you need the ADK objects programmatically (e.g.
-`from vaxtalk import root_agent`), the package now lazy-loads
-`vaxtalk.agent` the moment one of those attributes is accessed.  This keeps
+`from exhale import root_agent`), the package now lazy-loads
+`exhale.agent` the moment one of those attributes is accessed.  This keeps
 utility scripts such as `uv run load-corpus` lightweight while still exposing
 the same public interface for ADK launchers.
 
@@ -148,4 +157,10 @@ On first launch, the system will:
 
 ## 📝 Disclaimer
 
-This project is for educational purposes as part of a Master's program coursework. It is provided as-is and it will not be maintained or updated.
+**CRITICAL: This is an educational project exploring AI applications in mental health support. It is NOT a substitute for professional mental health care.**
+
+- **In Crisis?** Call emergency services immediately: **988** (US Suicide & Crisis Lifeline), **112** (Europe), or your local emergency number.
+- **Need Professional Help?** Contact a licensed mental health professional, your doctor, or a crisis helpline.
+- **Use at Your Own Risk:** This AI system cannot diagnose conditions, prescribe treatment, or handle mental health emergencies.
+
+This project is for educational and research purposes. It is provided as-is with no warranties or guarantees of effectiveness or safety.

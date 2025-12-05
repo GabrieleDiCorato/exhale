@@ -10,8 +10,8 @@ import heapq
 import numpy as np
 from pathlib import Path
 from google import genai
-from vaxtalk.model.document_chunk import DocumentChunk
-from vaxtalk.config.logging_config import get_logger
+from exhale.model.document_chunk import DocumentChunk
+from exhale.config.logging_config import get_logger
 
 logger = get_logger(__name__)
 

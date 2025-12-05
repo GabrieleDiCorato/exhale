@@ -1,5 +1,5 @@
 """
-Logging Configuration for VaxTalk Assistant
+Logging Configuration for Exhale
 
 This module provides centralized logging configuration for the entire project.
 Logs are output to both console and a file in the cache directory.
@@ -13,7 +13,7 @@ from datetime import datetime
 
 def setup_logging(log_dir: Path | str = "logs", log_level: str = "INFO") -> logging.Logger:
     """
-    Configure logging for the VaxTalk application.
+    Configure logging for the Exhale application.
 
     Creates a logger that outputs to both console and a rotating log file.
     Log files are stored in the specified directory with timestamps.
@@ -31,7 +31,7 @@ def setup_logging(log_dir: Path | str = "logs", log_level: str = "INFO") -> logg
 
     # Create log filename with timestamp
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    log_file = log_dir / f"vaxtalk_{timestamp}.log"
+    log_file = log_dir / f"exhale_{timestamp}.log"
 
     numeric_level = getattr(logging, log_level.upper(), logging.INFO)
 
@@ -43,7 +43,7 @@ def setup_logging(log_dir: Path | str = "logs", log_level: str = "INFO") -> logg
     root_logger.handlers.clear()
 
     # Get the application logger for the project
-    logger = logging.getLogger("vaxtalk")
+    logger = logging.getLogger("exhale")
     logger.setLevel(numeric_level)
 
     # Create formatters
@@ -118,7 +118,7 @@ def setup_logging(log_dir: Path | str = "logs", log_level: str = "INFO") -> logg
     return logger
 
 
-def get_logger(name: str = "vaxtalk") -> logging.Logger:
+def get_logger(name: str = "exhale") -> logging.Logger:
     """
     Get a logger instance for a specific module.
 

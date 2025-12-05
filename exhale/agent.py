@@ -1,7 +1,7 @@
-"""VaxTalkAssistant: An AI assistant for vaccine information using RAG and sentiment analysis.
+"""Exhale: An AI stress management and anxiety coach using RAG and emotional state monitoring.
 
 To launch the application:
-    uv run vaxtalk
+    uv run exhale
 """
 
 from pathlib import Path
@@ -14,17 +14,17 @@ from google.adk.sessions import DatabaseSessionService
 from google.genai.types import HttpRetryOptions
 
 # Project Imports
-from vaxtalk.config import load_env_variables, get_env_variable, get_env_int, get_env_list
-from vaxtalk.config.logging_config import setup_logging
-from vaxtalk.connectors.llm_connection_factory import LlmConnectionFactory
-from vaxtalk.patches.parallel_agent_patch import patch_parallel_agent
-from vaxtalk.prompts import (
+from exhale.config import load_env_variables, get_env_variable, get_env_int, get_env_list
+from exhale.config.logging_config import setup_logging
+from exhale.connectors.llm_connection_factory import LlmConnectionFactory
+from exhale.patches.parallel_agent_patch import patch_parallel_agent
+from exhale.prompts import (
     RAG_AGENT_INSTRUCTION,
     SENTIMENT_AGENT_INSTRUCTION,
     DRAFT_COMPOSER_INSTRUCTION,
     SAFETY_CHECK_INSTRUCTION,
 )
-from vaxtalk.tools import rag_tool, run_sentiment_analysis, flag_for_human_review, get_draft_for_validation
+from exhale.tools import rag_tool, run_sentiment_analysis, flag_for_human_review, get_draft_for_validation
 
 
 ######################################
@@ -53,7 +53,7 @@ logger.info("Environment variables loaded")
 ######################################
 
 # Application Configuration
-APP_NAME = get_env_variable("APP_NAME", "VaxTalkAssistant")
+APP_NAME = get_env_variable("APP_NAME", "Exhale")
 DEFAULT_LANGUAGE = get_env_variable("DEFAULT_LANGUAGE", "italian")
 APP_LOGO = get_env_variable("APP_LOGO", None)
 
@@ -66,7 +66,7 @@ MODEL_SAFETY_CHECK = get_env_variable("MODEL_SAFETY_CHECK", "gemini-2.5-flash-li
 # Database Configuration
 CACHE_DIR = project_root / get_env_variable("CACHE_DIR", "cache")
 SQL_ASYNC_DRIVER = get_env_variable("SQL_ASYNC_DRIVER", "aiosqlite")
-DB_NAME = CACHE_DIR / get_env_variable("DB_NAME", "vaxtalk_sessions.db")
+DB_NAME = CACHE_DIR / get_env_variable("DB_NAME", "exhale_sessions.db")
 DB_URL = f"sqlite+{SQL_ASYNC_DRIVER}:///{DB_NAME}"
 
 # API Retry Configuration
@@ -203,7 +203,7 @@ events_compaction_config = EventsCompactionConfig(
     overlap_size=1,         # Keep 1 previous turn for context
 )
 
-vax_talk_assistant = App(
+exhale_assistant = App(
     name=APP_NAME,
     root_agent=root_agent,
     events_compaction_config=events_compaction_config,
@@ -214,7 +214,7 @@ vax_talk_assistant = App(
 #session = session_service.create_session(
 #    app_name=APP_NAME, user_id="user", state=initial_state
 #)
-runner = Runner(app=vax_talk_assistant, session_service=session_service)
+runner = Runner(app=exhale_assistant, session_service=session_service)
 
 ######################################
 ## MAIN ENTRY POINT
@@ -223,10 +223,10 @@ runner = Runner(app=vax_talk_assistant, session_service=session_service)
 
 def main():
     """
-    Main entry point for launching VaxTalk web application.
+    Main entry point for launching Exhale web application.
 
     This function launches the ADK web interface with all configured parameters.
-    It can be invoked via 'uv run vaxtalk' after installing the package.
+    It can be invoked via 'uv run exhale' after installing the package.
     """
     import subprocess
     import sys
@@ -235,7 +235,7 @@ def main():
     # Change to project root directory
     os.chdir(project_root)
 
-    logger.info("Launching VaxTalk Assistant...")
+    logger.info("Launching Exhale...")
     logger.info("Working directory: %s", project_root)
 
     cmd = [
@@ -250,12 +250,12 @@ def main():
     try:
         subprocess.run(" ".join(cmd), check=True)
     except subprocess.CalledProcessError as e:
-        logger.error("Error launching VaxTalk: %s", e)
+        logger.error("Error launching Exhale: %s", e)
         sys.exit(1)
     except KeyboardInterrupt:
-        logger.info("\nVaxTalk Assistant stopped")
+        logger.info("\nExhale stopped")
         sys.exit(0)
 
 
 # Export root_agent for ADK web launcher
-__all__ = ["root_agent", "vax_talk_assistant", "runner", "main"]
+__all__ = ["root_agent", "exhale_assistant", "runner", "main"]

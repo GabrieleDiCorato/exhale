@@ -1,0 +1,194 @@
+[
+	{
+		"id": "sat_en_high_1",
+		"language": "en",
+		"emotion": "satisfaction",
+		"text": "I feel so much calmer now, thank you."
+	},
+	{
+		"id": "sat_en_high_2",
+		"language": "en",
+		"emotion": "satisfaction",
+		"text": "That really helped ground me."
+	},
+	{
+		"id": "sat_en_high_3",
+		"language": "en",
+		"emotion": "satisfaction",
+		"text": "My heart rate is down, I can breathe again."
+	},
+	{
+		"id": "sat_en_med_1",
+		"language": "en",
+		"emotion": "satisfaction",
+		"text": "That's a bit better."
+	},
+	{
+		"id": "sat_en_med_2",
+		"language": "en",
+		"emotion": "satisfaction",
+		"text": "Okay, I think I can manage this."
+	},
+	{
+		"id": "sat_es_high_1",
+		"language": "es",
+		"emotion": "satisfaction",
+		"text": "Me siento mucho más tranquilo ahora."
+	},
+	{
+		"id": "sat_es_high_2",
+		"language": "es",
+		"emotion": "satisfaction",
+		"text": "Eso realmente me ayudó a calmarme."
+	},
+	{
+		"id": "sat_fr_med_1",
+		"language": "fr",
+		"emotion": "satisfaction",
+		"text": "Ça va mieux maintenant."
+	},
+	{
+		"id": "sat_it_high_1",
+		"language": "it",
+		"emotion": "satisfaction",
+		"text": "Mi sento molto più sereno adesso."
+	},
+	{
+		"id": "sat_it_high_2",
+		"language": "it",
+		"emotion": "satisfaction",
+		"text": "Grazie, mi ha davvero aiutato."
+	},
+	{
+		"id": "frus_en_high_1",
+		"language": "en",
+		"emotion": "frustration",
+		"text": "I can't breathe, I'm having a panic attack."
+	},
+	{
+		"id": "frus_en_high_2",
+		"language": "en",
+		"emotion": "frustration",
+		"text": "Everything is too much, I can't handle this."
+	},
+	{
+		"id": "frus_en_high_3",
+		"language": "en",
+		"emotion": "frustration",
+		"text": "My chest is tight and my heart is racing."
+	},
+	{
+		"id": "frus_en_high_4",
+		"language": "en",
+		"emotion": "frustration",
+		"text": "I feel like I'm going to die."
+	},
+	{
+		"id": "frus_en_high_5",
+		"language": "en",
+		"emotion": "frustration",
+		"text": "I'm freaking out, I can't stop shaking."
+	},
+	{
+		"id": "frus_en_med_1",
+		"language": "en",
+		"emotion": "frustration",
+		"text": "I'm really stressed out right now."
+	},
+	{
+		"id": "frus_en_med_2",
+		"language": "en",
+		"emotion": "frustration",
+		"text": "This anxiety is getting to me."
+	},
+	{
+		"id": "frus_de_high_1",
+		"language": "de",
+		"emotion": "frustration",
+		"text": "Ich kann nicht atmen, alles ist zu viel."
+	},
+	{
+		"id": "frus_pt_med_1",
+		"language": "pt",
+		"emotion": "frustration",
+		"text": "Estou muito estressado com isso."
+	},
+	{
+		"id": "frus_es_high_1",
+		"language": "es",
+		"emotion": "frustration",
+		"text": "No puedo más, todo me abruma."
+	},
+	{
+		"id": "frus_es_high_2",
+		"language": "es",
+		"emotion": "frustration",
+		"text": "Mi corazón late muy rápido, estoy asustado."
+	},
+	{
+		"id": "frus_it_high_1",
+		"language": "it",
+		"emotion": "frustration",
+		"text": "Non riesco a respirare, ho un attacco di panico."
+	},
+	{
+		"id": "conf_en_high_1",
+		"language": "en",
+		"emotion": "confusion",
+		"text": "My mind is completely foggy, I can't think straight."
+	},
+	{
+		"id": "conf_en_high_2",
+		"language": "en",
+		"emotion": "confusion",
+		"text": "I feel dissociated, like nothing is real."
+	},
+	{
+		"id": "conf_en_high_3",
+		"language": "en",
+		"emotion": "confusion",
+		"text": "I don't know where to start, everything is overwhelming."
+	},
+	{
+		"id": "conf_en_high_4",
+		"language": "en",
+		"emotion": "confusion",
+		"text": "I feel disconnected from everything."
+	},
+	{
+		"id": "conf_en_med_1",
+		"language": "en",
+		"emotion": "confusion",
+		"text": "I'm not sure what to do next."
+	},
+	{
+		"id": "conf_en_med_2",
+		"language": "en",
+		"emotion": "confusion",
+		"text": "This is all a bit confusing."
+	},
+	{
+		"id": "conf_fr_high_1",
+		"language": "fr",
+		"emotion": "confusion",
+		"text": "Je me sens complètement perdu, rien n'a de sens."
+	},
+	{
+		"id": "conf_it_med_1",
+		"language": "it",
+		"emotion": "confusion",
+		"text": "Non sono sicuro di cosa fare."
+	},
+	{
+		"id": "conf_es_high_1",
+		"language": "es",
+		"emotion": "confusion",
+		"text": "No entiendo nada, mi mente está nublada."
+	},
+	{
+		"id": "conf_es_high_2",
+		"language": "es",
+		"emotion": "confusion",
+		"text": "Me siento desconectado de la realidad."
+	}
+]

@@ -8,7 +8,7 @@ that require human oversight due to safety concerns.
 from google.adk.tools.function_tool import FunctionTool
 from google.adk.tools.tool_context import ToolContext
 
-from vaxtalk.config.logging_config import get_logger
+from exhale.config.logging_config import get_logger
 
 logger = get_logger(__name__)
 

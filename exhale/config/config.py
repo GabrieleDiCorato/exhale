@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from dotenv import load_dotenv
-from vaxtalk.config.logging_config import get_logger
+from exhale.config.logging_config import get_logger
 
 logger = get_logger(__name__)
 

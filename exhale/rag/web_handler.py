@@ -9,8 +9,8 @@ import time
 import requests
 from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
-from vaxtalk.model.document_chunk import DocumentChunk, DocType
-from vaxtalk.config.logging_config import get_logger
+from exhale.model.document_chunk import DocumentChunk, DocType
+from exhale.config.logging_config import get_logger
 
 logger = get_logger(__name__)
 

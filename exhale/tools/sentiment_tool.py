@@ -14,10 +14,10 @@ from google.adk.tools.function_tool import FunctionTool
 from google.adk.tools.tool_context import ToolContext
 from google.genai.types import Content
 
-from vaxtalk.config import load_env_variables
-from vaxtalk.config.logging_config import get_logger
-from vaxtalk.model import SentimentOutput, Intensity
-from vaxtalk.sentiment.sentiment_service import SentimentService
+from exhale.config import load_env_variables
+from exhale.config.logging_config import get_logger
+from exhale.model import SentimentOutput, Intensity
+from exhale.sentiment.sentiment_service import SentimentService
 
 logger = get_logger(__name__)
 
@@ -41,11 +41,11 @@ ESCALATION_NOTICE_TEXT = os.getenv(
     "A human specialist has been notified and may join the conversation.",
 ).strip()
 DEFAULT_ESCALATION_TEMPLATE = (
-    "VaxTalk escalation triggered.\n"
+    "Exhale crisis alert triggered.\n"
     "Session ID: {session_id}\n"
     "User name: {user_name}\n"
     "User message: {user_input}\n"
-    "Sentiment: {sentiment_summary}"
+    "Emotional state: {sentiment_summary}"
 )
 ESCALATION_MESSAGE_TEMPLATE = os.getenv(
     "ESCALATION_MESSAGE_TEMPLATE",

@@ -1,7 +1,7 @@
 [project]
-name = "vaxtalk"
+name = "exhale"
 version = "0.1.0"
-description = "VaxTalkAssistant: An AI-powered assistant for vaccine information and support."
+description = "Exhale: An AI-powered stress management and anxiety coach."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -22,11 +22,11 @@ dependencies = [
 ]
 
 [project.scripts]
-vaxtalk = "vaxtalk.agent:main"
-load-corpus = "vaxtalk.load_corpus_and_data:main"
+exhale = "exhale.agent:main"
+load-corpus = "exhale.load_corpus_and_data:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["vaxtalk"]
+packages = ["exhale"]
 
 [dependency-groups]
 dev = [

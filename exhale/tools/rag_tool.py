@@ -8,9 +8,9 @@ from pathlib import Path
 
 from google.adk.tools.function_tool import FunctionTool
 
-from vaxtalk.config import load_env_variables, get_env_variable, get_env_int
-from vaxtalk.config.logging_config import get_logger
-from vaxtalk.rag.rag_service import RagService
+from exhale.config import load_env_variables, get_env_variable, get_env_int
+from exhale.config.logging_config import get_logger
+from exhale.rag.rag_service import RagService
 
 logger = get_logger(__name__)
 

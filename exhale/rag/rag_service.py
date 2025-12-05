@@ -9,11 +9,11 @@ processing, embedding generation, and retrieval - without any ADK dependencies.
 import numpy as np
 from pathlib import Path
 
-from vaxtalk.model.document_chunk import DocumentChunk
-from vaxtalk.rag.pdf_handler import PdfHandler
-from vaxtalk.rag.web_handler import WebHandler
-from vaxtalk.rag.embedding_handler import EmbeddingHandler
-from vaxtalk.config.logging_config import get_logger
+from exhale.model.document_chunk import DocumentChunk
+from exhale.rag.pdf_handler import PdfHandler
+from exhale.rag.web_handler import WebHandler
+from exhale.rag.embedding_handler import EmbeddingHandler
+from exhale.config.logging_config import get_logger
 
 logger = get_logger(__name__)
 

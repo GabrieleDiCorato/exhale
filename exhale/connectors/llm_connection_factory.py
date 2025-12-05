@@ -2,14 +2,14 @@ from google.adk.models.base_llm import BaseLlm
 from google.adk.models.google_llm import Gemini
 from google.adk.models.lite_llm import LiteLlm
 from google.genai.types import HttpRetryOptions
-from vaxtalk.config.logging_config import get_logger
+from exhale.config.logging_config import get_logger
 
 logger = get_logger(__name__)
 
 
 class LlmConnectionFactory:
     """Simple internal factory to get LLM connections based on type.
-    We only support connections that have been tested and verified within VaxTalk.
+    We only support connections that have been tested and verified within Exhale.
     """
 
     @staticmethod
