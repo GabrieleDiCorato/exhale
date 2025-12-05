@@ -2,55 +2,54 @@
 
 > **⚠️ PROJECT STATUS: EDUCATIONAL / IN DEVELOPMENT**
 >
-> This project is an educational exploration of AI-powered mental health support tools. It is **not a replacement for professional mental health care** and should not be used in crisis situations.
+> This is an educational exploration of AI-powered mental health support tools. It is **not a replacement for professional mental health care** and should not be used in crisis situations. This proof-of-concept runs locally with no production security features.
 
-A Retrieval-Augmented Generation (RAG) chatbot that provides stress management and anxiety support by combining evidence-based intervention retrieval with AI-powered guidance and emotional state monitoring.
+A Retrieval-Augmented Generation (RAG) chatbot for stress management and anxiety support, combining evidence-based intervention retrieval with AI-powered guidance and emotional state monitoring.
 
 ## 📋 Context
 
-This project is an **educational exploration of AI for mental health support**, demonstrating:
+This project demonstrates AI techniques for mental health support:
 
-- **RAG (Retrieval-Augmented Generation)** for retrieving evidence-based coping strategies (CBT, mindfulness, breathing exercises)
-- **Multi-agent orchestration** using Google's Agent Development Kit (ADK)
-- **Emotional state monitoring** to detect anxiety levels and adjust response pacing
-- **Crisis detection** with safety checks for self-harm or suicidal ideation
-- **Intervention script retrieval** from curated mental health resources
-- **Vector embeddings** for semantic matching of user distress to grounding techniques
-- **Persistent session management** for tracking emotional patterns over time
+- **RAG (Retrieval-Augmented Generation)** – retrieves evidence-based coping strategies from curated resources
+- **Multi-agent orchestration** – uses Google's Agent Development Kit (ADK) for workflow management
+- **Emotional state monitoring** – detects anxiety levels and adjusts response pacing
+- **Crisis detection** – performs safety checks for self-harm or suicidal ideation
+- **Vector embeddings** – semantically matches user distress to appropriate interventions
+- **Session persistence** – tracks emotional patterns over time
 
-## 🎯 Project Overview
+## 🎯 How It Works
 
-Exhale supports users experiencing stress and anxiety by:
+Exhale supports users experiencing stress and anxiety through:
 
-1. **Retrieving** evidence-based coping strategies and grounding techniques from curated mental health resources
-2. **Monitoring** emotional state (calm/grounded, anxiety/panic, overwhelm/dissociation) using hybrid LLM + embedding analysis
-3. **Guiding** users through interventions step-by-step with adaptive pacing based on distress level
-4. **Detecting** crisis indicators (self-harm, suicidal ideation) and providing emergency resources
-5. **Maintaining** conversation context to track emotional patterns and intervention effectiveness
+1. **Retrieval** – finds evidence-based coping strategies from curated mental health resources
+2. **Monitoring** – analyzes emotional state (calm/anxiety/overwhelm) using hybrid LLM + embedding analysis
+3. **Guidance** – delivers interventions step-by-step with adaptive pacing based on distress level
+4. **Crisis detection** – identifies self-harm or extreme emotional states. Provides emergency resources and triggers human escalation
+5. **Context tracking** – maintains conversation history to monitor emotional patterns and intervention effectiveness
 
 ## 🚨 Crisis Detection & Escalation
 
-When a conversation shows **high anxiety (panic)** or **severe overwhelm**, Exhale can trigger alerts and provide emergency resources.
+Exhale monitors conversations for **high anxiety (panic)** or **severe overwhelm** and can trigger alerts with emergency resources.
 
-**Emotional State Monitoring:**
-- **Frustration = Anxiety/Stress/Panic** (low/medium/high intensity)
-- **Confusion = Overwhelm/Dissociation** (low/medium/high intensity)
-- **Satisfaction = Calm/Grounded** (low/medium/high intensity)
+**Emotional State Dimensions:**
+- **Frustration** – Anxiety/Stress/Panic (low/medium/high)
+- **Confusion** – Overwhelm/Dissociation (low/medium/high)
+- **Satisfaction** – Calm/Grounded (low/medium/high)
 
 **Crisis Alert Configuration:**
-1. Enable alerts by setting `ESCALATION_ENABLED=true` in `.env`.
-2. Provide `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for crisis notifications.
-3. Tune thresholds with `ESCALATION_DIMENSIONS` (frustration, confusion) and `ESCALATION_TRIGGER_LEVEL` (default: high).
-4. Customize notifications via `ESCALATION_MESSAGE_TEMPLATE` and `ESCALATION_NOTICE_TEXT`.
+1. Set `ESCALATION_ENABLED=true` in `.env`
+2. Provide `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for notifications
+3. Configure thresholds: `ESCALATION_DIMENSIONS` and `ESCALATION_TRIGGER_LEVEL`
+4. Customize messages: `ESCALATION_MESSAGE_TEMPLATE` and `ESCALATION_NOTICE_TEXT`
 
 **Safety Layer:**
-The safety check agent performs crisis intervention screening. If the user mentions self-harm, suicide, or severe dissociation, the response is blocked and replaced with emergency contact information (988 in US, 112 in Europe).
+The safety check agent screens for crisis indicators. If self-harm or severe dissociation is detected, the response is blocked and replaced with emergency contacts (988 in US, 112 in Europe).
 
 ## 🚀 Setup Guide
 
 ### Prerequisites
 
-- **Python 3.11+**
+- **Python 3.12+**
 - **UV** package manager (recommended) or pip
 - **Google API Key** (for Gemini models)
 
@@ -62,105 +61,85 @@ The safety check agent performs crisis intervention screening. If the user menti
    cd exhale
    ```
 
-2. **Install dependencies**
-
-   Using UV (recommended):
+2. **Install dependencies with UV**
    ```bash
    uv sync --all-groups
    ```
 
-3. **Configure environment variables**
-
-   Copy the `.env.example` file to create your own `.env` file:
+3. **Configure environment**
    ```bash
    cp .env.example .env
    ```
+   Edit `.env` with your configuration (see `.env.example` for documentation).
 
-   Edit the `.env` file with your configuration. See `.env.example` for detailed documentation and examples of all available options.
+4. **Prepare resources**
+   - Place mental health PDFs in `DOC_FOLDER_PATH` (default: `docs/`)
+   - Configure `DOC_WEB_URL_ROOT` to crawl additional websites (e.g., mindful.org)
 
-4. **Prepare intervention resources**
+## 🔄 Loading the Knowledge Base
 
-   Place your mental health resource PDFs (CBT worksheets, mindfulness guides, breathing exercises) in the folder specified by `DOC_FOLDER_PATH` (e.g., `docs/`) and configure `DOC_WEB_URL_ROOT` to crawl mental health websites like mindful.org.
-
-## 🔄 Loading the Intervention Scripts
-
-**Before first run** or when you want to refresh the knowledge base with updated intervention resources:
+Run this command before first use or when refreshing intervention resources:
 
 ```bash
 uv run load-corpus
 ```
 
-This command will:
-- Clear the existing cache
-- Reload all intervention PDFs from your document folder (CBT techniques, breathing exercises, grounding scripts)
-- Crawl the configured mental health resource website (if `DOC_WEB_URL_ROOT` is set)
-- Build new embeddings and save them to cache
+This command:
+- Clears existing cache
+- Processes all PDFs from `DOC_FOLDER_PATH`
+- Crawls websites from `DOC_WEB_URL_ROOT` (if configured)
+- Generates and caches embeddings
 
-The process may take several minutes depending on:
-- Number of PDF files
-- Website size and depth
-- Your internet connection speed
+**Processing time** depends on the number of documents, website size, and internet speed.
 
-**When to reload the corpus:**
-- After adding new intervention scripts or mental health resources
-- When curated websites have been updated
-- If you change RAG configuration parameters (chunk size, overlap, etc.)
-- To troubleshoot cache-related issues
+**Reload when:**
+- Adding new intervention resources
+- Updating curated websites
+- Changing RAG configuration (chunk size, overlap, etc.)
+- Troubleshooting cache issues
 
 ## 🎮 Running the Application
 
 ### Using UV (Recommended)
 
-The easiest way to launch Exhale is using the built-in uv script:
-
 ```bash
 uv run exhale
 ```
 
-This will:
-- Initialize the intervention knowledge base
-- Start the web server on port 42423
-- Open the interface at `http://localhost:42423`
+This initializes the knowledge base, starts the web server on port 42423, and opens `http://localhost:42423`.
 
 ### Using ADK CLI Directly
-
-Alternatively, you can use the ADK command directly:
 
 ```bash
 adk web --port 42423 --session_service_uri sqlite+aiosqlite:///cache/exhale_sessions.db --logo-text Exhale
 ```
 
-Navigate to the URL provided by the adk message.
+Navigate to the URL shown in the terminal.
 
-## 🧩 Importing Exhale Programmatically
+## 🧩 Programmatic Usage
 
-Importing the top-level `exhale` package intentionally has almost no side
-effects.  When you need the ADK objects programmatically (e.g.
-`from exhale import root_agent`), the package now lazy-loads
-`exhale.agent` the moment one of those attributes is accessed.  This keeps
-utility scripts such as `uv run load-corpus` lightweight while still exposing
-the same public interface for ADK launchers.
+The `exhale` package uses lazy loading for minimal side effects. ADK objects (e.g., `from exhale import root_agent`) are loaded only when accessed, keeping utility scripts like `uv run load-corpus` lightweight while maintaining the full API for ADK launchers.
 
 ## 📊 First Run
 
-On first launch, the system will:
-1. Check for existing cache in the `CACHE_DIR` folder
-2. If no cache exists, automatically build the knowledge base:
-   - Process PDF documents from `DOC_FOLDER_PATH`
-   - Crawl website from `DOC_WEB_URL_ROOT` (if configured)
-   - Generate embeddings and save to cache
-3. Initialize the SQLite session database
-4. Start the web server
+On first launch:
+1. Checks for cached embeddings in `CACHE_DIR`
+2. If no cache exists, automatically builds the knowledge base:
+   - Processes PDFs from `DOC_FOLDER_PATH`
+   - Crawls `DOC_WEB_URL_ROOT` (if configured)
+   - Generates and caches embeddings
+3. Initializes SQLite session database
+4. Starts the web server
 
-**Note:** The initial knowledge base building may take several minutes if no cache exists. Subsequent starts will be fast, loading from the cached embeddings. Use `uv run load-corpus` to manually rebuild the cache when needed.
+**Note:** Initial knowledge base building may take several minutes. Subsequent starts load instantly from cache. Use `uv run load-corpus` to rebuild manually.
 
 
 ## 📝 Disclaimer
 
-**CRITICAL: This is an educational project exploring AI applications in mental health support. It is NOT a substitute for professional mental health care.**
+**⚠️ CRITICAL: This is an educational project. It is NOT a substitute for professional mental health care.**
 
-- **In Crisis?** Call emergency services immediately: **988** (US Suicide & Crisis Lifeline), **112** (Europe), or your local emergency number.
-- **Need Professional Help?** Contact a licensed mental health professional, your doctor, or a crisis helpline.
-- **Use at Your Own Risk:** This AI system cannot diagnose conditions, prescribe treatment, or handle mental health emergencies.
+- **In Crisis?** Call emergency services immediately: **988** (US), **112** (Europe), or your local emergency number
+- **Need Help?** Contact a licensed mental health professional, your doctor, or a crisis helpline
+- **Limitations:** This system cannot diagnose conditions, prescribe treatment, or handle emergencies
 
-This project is for educational and research purposes. It is provided as-is with no warranties or guarantees of effectiveness or safety.
+Provided as-is for educational purposes with no warranties or guarantees of effectiveness or safety.
